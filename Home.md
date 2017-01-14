@@ -35,3 +35,7 @@ In the standard Network class training procedure, the gradient for each image in
 The pNetwork (p used to represent parallelized) class inherits from the Network class as seen in the UML class diagram above. The virtual methods of the Network class are overwritten in the pNetwork class to utilize threads. The threaded version of stochastic gradient descent distributes the images in each mini-batch to the maximum number of threads available on the system (typically 2x the number of cores). This allows the mini-batch calculations to be performed sequentially. All of the threads update a common gradient variable in each the mini-batch, but the shared variable is locked whenever one of the threads is updating the value. The variable is only locked for a short time while writing, so the threaded code overall is significantly faster than the non-threaded code. When the mini-batch size is larger than the number of threads, the stochastic gradient descent calculations can see up to a factor of 32 speed up when run on a 16 cores machine.
 
 The network class has many useful features to work with the class. After the network is trained, the weights and biases for each layer can be written to a binary file using the save_network_parameters() method. There is a load_network_parameters() method to load trained network parameter values. The class also has a method to print the loaded MNIST images.
+
+# Testing Code
+
+
