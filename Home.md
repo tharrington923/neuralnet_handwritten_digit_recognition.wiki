@@ -38,4 +38,28 @@ The network class has many useful features to work with the class. After the net
 
 # Testing Code
 
+Confidence in the correctness of the neural network code was established by integrating testing directly into the design of the software. At each stage of the development process, testing was performed. In the network code, C++ asserts were used frequently and can be seen in many of the Network class methods. All of the matrix and vector functions contain assert statements to ensure that the data objects being passed have the correct dimensionality for the matrix/vector function. Arguments to methods are checked to verify that the basic assumptions about the input parameters are true. By using asserts to confirm that each method receives and outputs the desired data structure, bugs were quickly identified. 
 
+Beyond testing individual elements methods of the code, the entire network code used to train the neural network was tested to ensure that the all of the methods were compatible. To test the correctness of the stochastic descent algorithm, a network was initialized with test values and the output of the network after stochastic gradient descent was compared to the expected result from an equivalent Python program. We have included an executable within the ProjectCode/bin directory that tests that the network code passes forward propagation, back propagation, loading/saving network parameters, reading image/label data, and maximum index finding algorithms passes the written tests.
+
+As a final test of the correctness of the trained neural network, the ability of the neural network to identify handwritten digits can be tested using the MNIST test set of handwritten digits. The ability to recognize these digits is a quantitative measure of the network's capabilities because the test set consists of images that were not used to train the network. 
+
+To visualize the MNIST handwritten digit images, a method was written to load the training MNIST image data and print the values of each of the pixels. The executable neuralNetpprintimages is located in the ProjectCode/bin directory. To represent the image pixel data, the greyscale pixel values below 0.7 were replaced with zero and those higher were replaced with one. Two sample printouts of the executable are shown below. 
+Figure \ref{Fig:MNIST7} and \ref{Fig:MNIST2}. 
+
+\begin{figure}[!tbp]
+	\centering
+	\begin{minipage}[b]{0.45\textwidth}
+		\includegraphics[width=0.8\linewidth]{7.png}
+		\captionsetup{justification=centering,singlelinecheck=false}
+		\caption{Sample MNIST 7}
+		\label{Fig:MNIST7}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.45\textwidth}
+		\includegraphics[width=0.8\linewidth]{2.png}
+		\captionsetup{justification=centering,singlelinecheck=false}
+		\caption{Sample MNIST 2}
+		\label{Fig:MNIST2}
+	\end{minipage}
+\end{figure}
