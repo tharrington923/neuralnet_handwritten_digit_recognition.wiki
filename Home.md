@@ -44,7 +44,7 @@ Beyond testing individual elements methods of the code, the entire network code 
 
 As a final test of the correctness of the trained neural network, the ability of the neural network to identify handwritten digits can be tested using the MNIST test set of handwritten digits. The ability to recognize these digits is a quantitative measure of the network's capabilities because the test set consists of images that were not used to train the network. 
 
-To visualize the MNIST handwritten digit images, a method was written to load the training MNIST image data and print the values of each of the pixels. The executable neuralNetpprintimages is located in the ProjectCode/bin directory. To represent the image pixel data, the greyscale pixel values below 0.7 were replaced with zero and those higher were replaced with one. Two sample printouts of the executable are shown below.
+To visualize the MNIST handwritten digit images, a method was written to load the training MNIST image data and print the values of each of the pixels. The executable neuralNetpprintimages is located in the ProjectCode/bin directory. To represent the image pixel data, the greyscale pixel values below 0.7 were replaced with zero and those higher were replaced with one. Two sample printouts of the executable are shown below: First the number 2 and then the number 7.
  
 ![](https://github.com/tharrington923/neuralnet_handwritten_digit_recognition/blob/master/2.png)
 ![](https://github.com/tharrington923/neuralnet_handwritten_digit_recognition/blob/master/7.png)
